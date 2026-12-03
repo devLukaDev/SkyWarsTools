@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 
 // Matches SWMap["blockStats"]["ores"]: keys are "x,y,z" coordinate
 // strings, e.g. "-66,69,-13". Values are the block found at that
@@ -24,7 +23,7 @@ const formatBlockLabel = (rawValue: string): string => {
 
 const buildBlockCounts = (ores: OresData): BlockCount[] => {
 	const counts = new Map<string, number>();
-
+	if (!ores) return [];
 	// Iterate coordinate -> block pairs; the coordinate key is never used
 	// for counting, only the block value at that coordinate.
 	for (const blockValue of Object.values(ores)) {
