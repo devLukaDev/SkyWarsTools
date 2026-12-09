@@ -1,13 +1,10 @@
 "use client";
-import React from "react";
-import Image from "next/image";
-import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/app/firebase/config";
-import useSWR from "swr";
 import { fetcher } from "@/app/utils/Utils";
-import { Tooltip } from "@mui/material";
-import MinecraftTooltip from "../universal/MinecraftTooltip";
-import MinecraftText from "@/app/utils/MinecraftText";
+import Image from "next/image";
+import React from "react";
+import { useAuthState } from "react-firebase-hooks/auth";
+import useSWR from "swr";
 import PortalSquare from "../universal/UniversalTooltip";
 
 interface PlayerBannerProps {
@@ -55,22 +52,28 @@ const PlayerBanner: React.FC<PlayerBannerProps> = ({ playerName }) => {
 
 	let url: string = "";
 	if (monthsSince >= 0) {
-		url = "/icons/patreon/Gold.webp";
+		url = "/icons/patreon/GoldTrophy.webp";
 	}
 	if (monthsSince >= 3) {
-		url = "/icons/patreon/Diamond.webp";
+		url = "/icons/patreon/DiamondTrophy.webp";
 	}
 	if (monthsSince >= 6) {
-		url = "/icons/patreon/Emerald.webp";
+		url = "/icons/patreon/EmeraldTrophy.webp";
 	}
 	if (monthsSince >= 9) {
-		url = "/icons/patreon/Amethyst.webp";
+		url = "/icons/patreon/AmethystTrophy.webp";
 	}
 	if (monthsSince >= 12) {
-		url = "/icons/patreon/Ruby.webp";
+		url = "/icons/patreon/RubyTrophy.webp";
+	}
+	if (monthsSince >= 16) {
+		url = "/icons/patreon/TopazTrophy.webp";
+	}
+	if (monthsSince >= 20) {
+		url = "/icons/patreon/OpalTrophy.webp";
 	}
 	if (monthsSince >= 24) {
-		url = "/icons/patreon/Netherrite.webp";
+		url = "/icons/patreon/NetherriteTrophy.webp";
 	}
 	
 
