@@ -1,16 +1,16 @@
 "use client";
-import React from "react";
-import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "@/app/firebase/config";
+import PropertyBackgrounds from "@/app/components/settings/PropertyBackgrounds";
 import PropertyCombobox from "@/app/components/settings/PropertyCombobox";
-import Button from "@/app/components/universal/Button";
-import { useProfile } from "@/app/hooks/useProfile";
-import PropertyStatic from "@/app/components/settings/PropertyStatic";
 import PropertyInput from "@/app/components/settings/PropertyInput";
+import PropertyStatic from "@/app/components/settings/PropertyStatic";
+import Button from "@/app/components/universal/Button";
 import ErrorView from "@/app/components/universal/ErrorView";
 import Loading from "@/app/components/universal/Loading";
+import { auth } from "@/app/firebase/config";
+import { useProfile } from "@/app/hooks/useProfile";
 import Link from "next/link";
-import PropertyBackgrounds from "@/app/components/settings/PropertyBackgrounds";
+import React from "react";
+import { useAuthState } from "react-firebase-hooks/auth";
 
 const fetchMaps = async (): Promise<string[]> => {
 	const res = await fetch(`${process.env.NEXT_PUBLIC_SKYWARSTOOLS_API}/maps/list`);
@@ -18,7 +18,7 @@ const fetchMaps = async (): Promise<string[]> => {
 	return data as string[];
 };
 const fetchNationalities = async (): Promise<string[]> => {
-	const res = await fetch("https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/by-code.json");
+	const res = await fetch(`${process.env.NEXT_PUBLIC_SKYWARSTOOLS_API}/flags`);
 	const data = await res.json();
 	return Object.values(data).map((item) => {
 		const { name, emoji } = item as { name: string; emoji: string };
@@ -111,6 +111,8 @@ const ProfileSettingsPage = () => {
 			newUserProfile.profile_bg = background;
 			newUserProfile.custom_bg = null;
 		}
+
+		console.log(newUserProfile);
 
 		try {
 			const res = await fetch(`${process.env.NEXT_PUBLIC_SKYWARSTOOLS_API}/auth/updateUserInfo`, {
