@@ -1,15 +1,15 @@
 "use client";
-import Image from "next/image";
-import FreqPlayerList from "./components/start/FreqPlayerList";
-import PatreonPlayerList from "./components/start/PatreonPlayerList";
 import { Tooltip } from "@mui/material";
 import { CircleQuestionMark } from "lucide-react";
-import Link from "next/link";
 import Head from "next/head";
-import WebsiteVersion from "./components/WebsiteVersion";
-import PlayerCount from "./components/PlayerCount";
+import Image from "next/image";
+import Link from "next/link";
 import DailyPlayerCount from "./components/DailyPlayerCount";
 import CustomWeeklyLeaderboard from "./components/leaderboards/CustomWeeklyLeaderboard";
+import PlayerCount from "./components/PlayerCount";
+import FreqPlayerList from "./components/start/FreqPlayerList";
+import PatreonPlayerList from "./components/start/PatreonPlayerList";
+import WebsiteVersion from "./components/WebsiteVersion";
 
 export default function Home() {
 	return (
@@ -34,7 +34,13 @@ export default function Home() {
 						<br></br>Contributors: <i className="font-semibold">Forums, SMED & abald</i>
 					</p>
 				</div>
-				<Image className={"hidden lg:block"} src={"/logo.png"} alt={"SkyWarsTools title logo"} width={150} height={60}></Image>
+				<Image
+					className={"hidden lg:block aspect-auto"}
+					src={"/logo_xmas.webp"}
+					alt={"SkyWarsTools title logo"}
+					width={150}
+					height={60}
+				></Image>
 			</div>
 
 			<div className="rounded-lg px-4 lg:px-8 font-semibold flex flex-col lg:flex-row gap-2 lg:gap-2 mb-4 ">

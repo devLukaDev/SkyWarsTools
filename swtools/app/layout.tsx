@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
-import "./globals.css";
-import TopNavBar from "./components/navbar/TopNavBar";
 import APIStatus from "./components/APIStatus";
+import TopNavBar from "./components/navbar/TopNavBar";
+import "./globals.css";
 
 export const metadata: Metadata = {
 	description: "SkyWarsTools 2.0 - A SkyWars Stats website with leaderboards, tracking and more!",
 	icons: {
-		icon: "/logo.png",
+		icon: "/logo_xmas.webp",
 	},
 	title: "SkyWarsTools",
 };

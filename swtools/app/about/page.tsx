@@ -1,9 +1,9 @@
 "use client";
-import Image from "next/image";
 import { Tooltip } from "@mui/material";
-import HelpCard from "../components/HelpCard";
 import { Mail } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import HelpCard from "../components/HelpCard";
 import Contributors from "../components/start/Contributors";
 import WebsiteVersion from "../components/WebsiteVersion";
 
@@ -18,7 +18,13 @@ export default function AboutPage() {
 						Click on a card for more information on that feature!
 					</p>
 				</div>
-				<Image className={"hidden lg:block"} src={"/logo.png"} alt={"SkyWarsTools title logo"} width={150} height={60}></Image>
+				<Image
+					className={"hidden lg:block aspect-auto"}
+					src={"/logo_xmas.webp"}
+					alt={"SkyWarsTools title logo"}
+					width={150}
+					height={60}
+				></Image>
 			</div>
 
 			<div className="flex flex-col gap-4">
